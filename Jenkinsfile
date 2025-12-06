@@ -1,8 +1,18 @@
 pipeline {
     agent any
+    
+    tools {
+        maven 'maven1'
+    }
+
     stages {
-        stage('Compile') {
-            steps { 
+        stage('git-clone') {
+            steps {
+                git 'https://github.com/stelxin/addressbook-java-web-app.git'
+            }
+        }
+        stage('compile') {
+            steps {
                 sh 'mvn compile'
             }
         }
@@ -11,9 +21,9 @@ pipeline {
                 sh 'mvn test'
             }
         }
-        stage('package') {
-            steps { 
-                sh 'mvn package'
+        stage('build') {
+            steps {
+                sh 'mvn clean package'
             }
         }
     }
